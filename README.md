@@ -39,66 +39,6 @@ Include if you require this loader: [tiktoken_loader](https://github.com/pkoukk/
 ## Examples
 ### Get Token By Encoding
 
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/pkoukk/tiktoken-go"
-)
-
-func main()  {
-	text := "Hello, world!"
-	encoding := "cl100k_base"
-
-	// if you don't want download dictionary at runtime, you can use offline loader
-	// tiktoken.SetBpeLoader(tiktoken_loader.NewOfflineLoader())
-	tke, err := tiktoken.GetEncoding(encoding)
-	if err != nil {
-		err = fmt.Errorf("getEncoding: %v", err)
-		return
-	}
-
-	// encode
-	token := tke.Encode(text, nil, nil)
-
-	//tokens
-	fmt.Println((token))
-	// num_tokens
-	fmt.Println(len(token))
-}
-```
-
-### Get Token By Model
-
-```go
-package main
-
-import (
-    "fmt"
-    "github.com/pkoukk/tiktoken-go"
-)
-
-func main()  {
-	text := "Hello, world!"
-	encoding := "gpt-3.5-turbo"
-
-	tkm, err := tiktoken.EncodingForModel(encoding)
-	if err != nil {
-		err = fmt.Errorf("getEncoding: %v", err)
-		return
-	}
-
-	// encode
-	token := tkm.Encode(text, nil, nil)
-
-	// tokens
-	fmt.Println(token)
-	// num_tokens
-	fmt.Println(len(token))
-}
-```
-
 ### Counting Tokens For Chat API Calls
 Below is an example function for counting tokens for messages passed to gpt-3.5-turbo or gpt-4.
 
