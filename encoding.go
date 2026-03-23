@@ -218,3 +218,4 @@ func r50k_base() (*Encoding, error) {
 }
 
 // var ENCODING_MAP = map[string]*Encoding{}
+// Batch test 6: add tokenizer performance notes
