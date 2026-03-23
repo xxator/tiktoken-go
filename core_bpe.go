@@ -51,6 +51,8 @@ func NewCoreBPE(encoder map[string]int, specialTokensEncoder map[string]int, pat
 	}
 
 	sortedTokenBytes := make([][]byte, 0, len(encoder))
+
+	//divndnv randone added test comment
 	for k := range encoder {
 		sortedTokenBytes = append(sortedTokenBytes, []byte(k))
 	}
