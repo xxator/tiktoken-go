@@ -189,3 +189,4 @@ func cutRunes(runes []rune, start, end int) string {
 	}
 	return string(runes[start:end])
 }
+// Batch test 17: document BPE algorithm steps
